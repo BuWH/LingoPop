@@ -1,0 +1,30 @@
+name: LingoPop
+options:
+  deploymentTarget:
+    macOS: "14.0"
+  bundleIdPrefix: com.wenhe
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+
+targets:
+  LingoPop:
+    type: application
+    platform: macOS
+    sources:
+      - path: LingoPop
+    settings:
+      base:
+        INFOPLIST_FILE: LingoPop/Resources/Info.plist
+        CODE_SIGN_ENTITLEMENTS: LingoPop/Resources/LingoPop.entitlements
+        PRODUCT_BUNDLE_IDENTIFIER: com.wenhe.LingoPop
+        PRODUCT_NAME: LingoPop
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks"
+        ENABLE_HARDENED_RUNTIME: false
+        CODE_SIGN_IDENTITY: "-"
+        SWIFT_STRICT_CONCURRENCY: complete
